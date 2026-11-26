@@ -45,16 +45,21 @@ Deploy instantly to Vercel — see [Deployment](#deployment) below.
 
 ---
 
-## Sections
+## Pages
 
-1. **Hero** — Brand intro with animated tagline
-2. **About** — Company philosophy
-3. **Mission** — Core values (4 pillars)
-4. **Divisions** — Civil, Structural, Architectural, MEP, Electrical, Plumbing, HVAC
-5. **Services** — 14 service categories with expandable details
-6. **Quote** — "Imagination is the beginning of creation"
-7. **Clients** — Trusted partners with branded badges
-8. **Contact** — Phone & email with direct links
+| Page | File | Contents |
+|---|---|---|
+| Home | `index.html` | Hero, about intro, services preview, recent work, clients, call to action |
+| About | `about.html` | Who we are, mission (4 pillars), divisions |
+| Services | `services.html` | All 14 services, project gallery, divisions |
+| Clients | `clients.html` | Client logos |
+| Contact | `contact.html` | Contact details, message form, map |
+
+Shared styles live in `assets/site.css` and shared scripts (theme toggle, nav, chatbot, contact form) in `assets/site.js`. The header, footer, WhatsApp button and chatbot appear on every page.
+
+### Run locally on Windows
+
+Double-click `Start-ARAS.cmd` (needs Node.js 20.6+). It opens http://127.0.0.1:4173. Put `GEMINI_API_KEY=...` in a `.env` file next to it for the chatbot.
 
 ---
 

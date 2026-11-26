@@ -1,5 +1,3 @@
-import nodemailer from 'nodemailer';
-
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
@@ -9,6 +7,8 @@ export default async function handler(req, res) {
   const to = process.env.CONTACT_EMAIL || 'alrimalts@hotmail.com';
 
   if (process.env.SMTP_HOST) {
+    // Loaded only when email sending is configured, so the form works locally without npm install
+    const { default: nodemailer } = await import('nodemailer');
     const transporter = nodemailer.createTransport({
       host: process.env.SMTP_HOST,
       port: parseInt(process.env.SMTP_PORT || '587'),
